@@ -1,0 +1,13 @@
+dist: xenial
+language: python
+python:
+  - "3.7"
+install:
+  - pip install -e .
+  - pip install -r requirements.txt
+script:
+  #A bash script handles the rest so this file doesn't get too messy
+  - chmod +x tests/travis_tests.sh
+  - ./tests/travis_tests.sh
+  #Runs tests of specific functions nicely (see tests/*.py)        
+  - pytest
